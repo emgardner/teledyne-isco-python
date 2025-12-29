@@ -28,6 +28,14 @@ class OperationType(str, Enum):
     LOCAL = "Local"
     EXTERNAL = "External"
 
+    def to_int(self) -> int:
+        if self == OperationType.REMOTE:
+            return 0
+        elif self == OperationType.LOCAL:
+            return 1
+        else:
+            return 2
+
 
 class PressureUnits(str, Enum):
     ATM = "Atm"
@@ -72,7 +80,7 @@ class PumpStatus(BaseModel):
     underpressure: bool
     motor_failure: bool
     transducer_connected: bool
-    pool_fill: bool
+    poor_fill: bool
 
 
 class PumpConfiguration(BaseModel):
